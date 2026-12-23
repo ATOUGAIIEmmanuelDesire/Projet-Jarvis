@@ -1,0 +1,62 @@
+@startuml jarvis-architecture
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam monochrome true
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #111111
+}
+skinparam database {
+  BackgroundColor #F6F4EC
+  BorderColor #111111
+}
+
+title Architecture simplifiée — JARVIS / CocoSAB
+
+actor "Utilisateurs\nweb / PWA" as webUsers
+actor "Livreur" as driver
+actor "Service push" as push
+actor "Sage / fichiers" as exports
+
+package "Interfaces" {
+  component "PWA CocoSAB\nReact + routes par profil" as pwa
+  component "IndexedDB + outbox\ncache et écritures hors ligne" as idb
+  component "Application livreur\n.NET MAUI Android\nSecureStorage" as android
+  component "Site vitrine\nCocoSAB" as site
+}
+
+package "API Hono\n/api/v1" {
+  component "Authentification\nsession + MFA + rôles" as auth
+  component "Modules métier\nventes, stock, clients,\ncaisse, livraisons" as business
+  component "Rapports\nstatistiques + exports" as reports
+  component "Synchronisation\noutbox -> replay" as sync
+  component "Tâches planifiées\net notifications" as jobs
+}
+
+database "PostgreSQL\njournaux en ajout seul\ntransactions + audit" as postgres
+component "Journal d'audit" as audit
+
+webUsers --> pwa : HTTPS / PWA
+driver --> android : application installée
+site --> pwa : lien téléchargement
+
+pwa --> auth : login / session
+pwa --> business : opérations métier
+pwa --> reports : lecture + export
+pwa <--> idb : cache local
+idb --> sync : rejeu des écritures
+android --> auth : ID + mot de passe
+android --> business : tournée + remises
+
+auth --> postgres
+business --> postgres
+reports --> postgres
+sync --> postgres : idempotence + rejeu
+jobs --> postgres
+business --> audit : écritures tracées
+auth --> audit : connexions
+jobs --> push : notifications
+reports --> exports : CSV / Excel / Sage
+
+@enduml

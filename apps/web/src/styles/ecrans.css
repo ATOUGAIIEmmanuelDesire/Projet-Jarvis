@@ -1,0 +1,559 @@
+.droits {
+  display: grid;
+  gap: var(--espace-3);
+  margin: var(--espace-4) 0;
+  padding: var(--espace-4);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-m);
+  background: linear-gradient(135deg, #fffdf4, var(--blanc));
+}
+.droits__groupe {
+  display: grid;
+  gap: var(--espace-2);
+  padding-top: var(--espace-3);
+  border-top: 1px solid var(--ligne);
+}
+.droits__groupe h3 {
+  font-size: var(--taille-texte);
+  color: var(--texte-2);
+}
+.droits__ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  min-height: 40px;
+  color: var(--texte-2);
+  font-size: var(--taille-meta);
+}
+.droits__ligne select {
+  min-height: 36px;
+  min-width: 112px;
+  padding: 0 var(--espace-2);
+  border: 1px solid var(--ligne-champ);
+  border-radius: var(--rayon-s);
+  background: var(--blanc);
+}
+
+.bord__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--espace-4);
+  padding: var(--espace-5) 0;
+  border-bottom: 1px solid var(--ligne);
+}
+.bord__entete h1 {
+  margin-top: 6px;
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.04em;
+}
+.bord__entete p {
+  margin: 8px 0 0;
+  color: var(--texte-doux);
+}
+.bord__sur-titre {
+  color: var(--attention-texte);
+  font-size: var(--taille-meta);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.bord__raccourcis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+}
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+  width: min(100%, 960px);
+  max-width: 960px;
+  margin-inline: auto;
+}
+.tableau {
+  overflow-x: auto;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-l);
+}
+.tableau table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tableau th,
+.tableau td {
+  text-align: left;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--ligne);
+  font-size: var(--taille-texte);
+  vertical-align: middle;
+}
+.tableau thead th {
+  background: var(--tableau-entete);
+  color: var(--texte-doux);
+  font-size: var(--taille-meta);
+  font-weight: 700;
+}
+.tableau tbody th {
+  font-weight: 600;
+}
+.tableau tbody .tableau__total th,
+.tableau tbody .tableau__total td {
+  font-weight: 700;
+  background: var(--tableau-entete);
+}
+.cases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+}
+.cases__case {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-2);
+  min-height: var(--cible-min);
+  padding: 0 var(--espace-3);
+  border: 1.5px solid var(--ligne-champ);
+  border-radius: var(--rayon-m);
+  background: var(--blanc);
+  font-weight: 600;
+}
+.cases__case input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--noir);
+}
+.reception__ligne {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--espace-3);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-m);
+  padding: var(--espace-3);
+  margin: 0;
+}
+.reception__total {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  padding: var(--espace-3);
+  margin: 0;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-m);
+  background: var(--or-clair);
+}
+.reception__total strong {
+  font-variant-numeric: tabular-nums;
+}
+.champ__aide {
+  margin: 0;
+  font-size: var(--taille-meta);
+  color: var(--texte-doux);
+}
+.caisses {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--espace-3);
+}
+.caisses__carte {
+  background: var(--creme);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-l);
+  padding: var(--espace-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+}
+.caisses__carte h2 {
+  font-size: var(--taille-texte);
+  color: var(--texte-2);
+}
+.caisses__carte--veille {
+  background: var(--puce-fond);
+  color: var(--texte-doux);
+}
+.caisses__solde {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: 22px;
+  font-weight: 700;
+}
+.caisses__fond,
+.caisses__total {
+  margin: 0;
+  font-size: var(--taille-meta);
+  color: var(--texte-doux);
+}
+/* Premier démarrage */
+.route__liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.route__etape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-3);
+  padding: var(--espace-3) 0;
+  border-top: 1px solid var(--ligne);
+}
+.route__rang {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--puce-fond);
+  font-weight: 700;
+}
+.route__rang--faite {
+  background: var(--ok-fond);
+  color: var(--ok-texte);
+}
+.route__texte {
+  flex: 1;
+  min-width: 16ch;
+  display: flex;
+  flex-direction: column;
+}
+.route__texte small {
+  font-size: var(--taille-meta);
+  color: var(--texte-doux);
+}
+/* Base neuve : les tuiles à zéro s'effacent quand la mise en route est affichée. */
+.route ~ .chiffres--neuf {
+  display: none;
+}
+.chiffres {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--espace-3);
+}
+.chiffres__carte {
+  background: var(--blanc);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-l);
+  padding: var(--espace-4);
+}
+.chiffres__carte dt {
+  font-size: var(--taille-meta);
+  color: var(--texte-doux);
+}
+.chiffres__carte dd {
+  margin: 4px 0 0;
+  font-family: var(--police-titre);
+  font-size: 22px;
+  font-weight: 700;
+}
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--espace-3);
+}
+.validation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+}
+.validation__refus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espace-2);
+}
+.tableau td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Téléphone : cellules resserrées pour que les colonnes restent à l'écran. */
+@media (max-width: 559px) {
+  .tableau th,
+  .tableau td {
+    padding: 10px 6px;
+    font-size: var(--taille-meta);
+  }
+}
+
+/* Tableau de bord : dense au bureau, deux colonnes de chiffres sur téléphone. */
+.page--large {
+  width: min(100%, 1280px);
+  max-width: 1280px;
+}
+
+.page--deux,
+.page--panneau {
+  width: min(100%, 1280px);
+}
+
+.coque__contenu > .carte {
+  width: min(100%, 1280px);
+  margin-inline: auto;
+}
+.bord__chiffres {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+}
+.chiffres--cles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.chiffres--cles dd {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.chiffres--cles dd.chiffres__note {
+  font-family: var(--police);
+  font-size: var(--taille-meta);
+}
+.chiffres__carte--phare {
+  grid-column: 1 / -1;
+  background: var(--noir);
+  border-color: var(--noir);
+}
+.chiffres__carte--phare dt {
+  color: var(--nav-texte);
+}
+.chiffres__carte--phare dd {
+  color: var(--jaune);
+}
+.chiffres__carte--perte {
+  border-color: var(--danger-texte);
+}
+.chiffres--autres {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.chiffres--autres .chiffres__carte {
+  padding: var(--espace-3);
+}
+.chiffres--autres dd {
+  font-size: 18px;
+}
+.bord,
+.bord__cote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+.lien-suite {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-min);
+  font-weight: 600;
+}
+@media (min-width: 900px) {
+  .chiffres--cles {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+  .chiffres--cles dd:not(.chiffres__note) {
+    font-size: 28px;
+  }
+  .chiffres__carte--phare {
+    grid-column: auto;
+  }
+  .chiffres--autres {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .bord {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    align-items: start;
+  }
+}
+
+/* Sur téléphone, une ligne de ces tableaux est une carte : aucune colonne hors de l'écran. */
+@media (max-width: 559px) {
+  .tableau--cartes {
+    border: 0;
+    overflow: visible;
+  }
+  .tableau--cartes table,
+  .tableau--cartes tbody,
+  .tableau--cartes tr {
+    display: block;
+  }
+  .tableau--cartes thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tableau--cartes tr {
+    border: 1px solid var(--ligne);
+    border-radius: var(--rayon-m);
+    padding: var(--espace-2) var(--espace-3);
+    margin-bottom: var(--espace-2);
+  }
+  .tableau--cartes tbody th,
+  .tableau--cartes tbody td {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espace-2);
+    border: 0;
+    padding: var(--espace-1) 0;
+    font-size: var(--taille-texte);
+  }
+  .tableau--cartes td[data-label]:not([data-label=""], .cartes__saisie, .cartes__nu)::before {
+    content: attr(data-label);
+    color: var(--texte-doux);
+    font-size: var(--taille-meta);
+  }
+  .tableau--cartes td:empty {
+    display: none;
+  }
+}
+
+/* Liste d'abord, fiche à côté au bureau ; sur téléphone un bouton y conduit. */
+.page--etroite {
+  max-width: 640px;
+}
+.titre-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+}
+.paire {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  align-items: start;
+  gap: var(--espace-4);
+}
+@media (min-width: 1100px) {
+  .page--panneau {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+    max-width: 1280px;
+  }
+  .titre-ligne .vers-fiche {
+    display: none;
+  }
+}
+a[href^="tel:"]:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-min);
+}
+.tableau .champ__saisie {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Choix de fichier : le champ natif, transparent, recouvre le bouton traduit. */
+.fichier {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-3);
+}
+.fichier__zone {
+  position: relative;
+  display: inline-flex;
+}
+.fichier__saisie {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.fichier__zone:focus-within .btn {
+  outline: 3px solid var(--noir);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--jaune);
+}
+
+/* Cartes à saisie : le nom, puis les champs côte à côte. */
+@media (max-width: 559px) {
+  .tableau--cartes tr:has(.cartes__saisie) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--espace-3);
+  }
+  .tableau--cartes tr:has(.cartes__saisie) > * {
+    grid-column: 1 / -1;
+  }
+  .tableau--cartes tr:has(.cartes__saisie ~ .cartes__saisie) > .cartes__saisie {
+    grid-column: auto;
+  }
+  .tableau--cartes tbody td.cartes__saisie {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-end;
+  }
+}
+
+/* Boutique : le total et l'accès au panier restent en bas de l'écran. */
+.boutique__barre {
+  position: sticky;
+  bottom: var(--espace-3);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
+}
+.boutique__panier {
+  scroll-margin-top: var(--espace-3);
+}
+.connexion__carte > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--cible-min);
+}
+.security__secret,
+.security__uri {
+  overflow-wrap: anywhere;
+}
+.page__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+@media (min-width: 1100px) {
+  .page--deux {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    max-width: 1280px;
+  }
+}
+.qualite__exemples {
+  list-style: none;
+  margin: var(--espace-1) 0 0;
+  padding: 0 0 0 var(--espace-4);
+  font-size: var(--taille-meta);
+  color: var(--texte-doux);
+}
+
+/* Seuil d'alerte éditable dans le tableau du stock gaz */
+.seuil-inline__champ {
+  width: 3.5rem;
+  padding: 0.2rem 0.35rem;
+  border: 1px solid var(--ligne-champ);
+  border-radius: 0.4rem;
+  font: inherit;
+  text-align: center;
+  background: var(--blanc);
+}
+
+.seuil-inline__champ:focus {
+  outline: 2px solid var(--braise);
+  outline-offset: 1px;
+}

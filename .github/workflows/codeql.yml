@@ -1,0 +1,63 @@
+name: CodeQL
+
+on:
+  pull_request:
+  push:
+    branches: [main, staging, develop]
+  schedule:
+    - cron: "0 4 * * 2"
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: codeql
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4
+        with:
+          languages: javascript-typescript
+      - id: analyze
+        uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4
+        with:
+          # L'API Code Scanning n'accepte pas les rapports d'un dépôt privé sans licence adaptée.
+          upload: ${{ github.event.repository.private && 'never' || 'always' }}
+          output: sarif-results
+      - name: Conserver le rapport CodeQL sur le dépôt privé
+        if: github.event.repository.private
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: codeql-sarif
+          path: sarif-results/*.sarif
+          if-no-files-found: error
+      - name: Refuser les alertes CodeQL hautes ou critiques
+        if: github.event.repository.private
+        run: |
+          python3 - <<'PY'
+          import glob
+          import json
+          import sys
+
+          files = glob.glob("sarif-results/*.sarif")
+          if not files:
+              sys.exit("Aucun rapport CodeQL produit")
+          findings = []
+          for file in files:
+              for run in json.load(open(file, encoding="utf-8"))["runs"]:
+                  rules = {r["id"]: r for r in run["tool"]["driver"].get("rules", [])}
+                  for result in run.get("results", []):
+                      rule = rules.get(result.get("ruleId"), {})
+                      score = rule.get("properties", {}).get("security-severity", "0")
+                      if float(score) >= 7 or result.get("level") == "error":
+                          findings.append(result.get("ruleId", "unknown"))
+          print(f"CodeQL : {len(findings)} alerte(s) hautes ou critiques")
+          if findings:
+              print(", ".join(sorted(set(findings))))
+              sys.exit(1)
+          PY

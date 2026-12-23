@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JarvisLivreur.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Noir">#111111</Color>
+            <Color x:Key="Jaune">#FFC20E</Color>
+            <Color x:Key="Braise">#F07F00</Color>
+            <Color x:Key="Creme">#F6F4EC</Color>
+            <Color x:Key="Blanc">#FFFFFF</Color>
+            <Color x:Key="Ligne">#E3E0D5</Color>
+            <Color x:Key="TexteDoux">#5F5E57</Color>
+            <Color x:Key="Danger">#A8201A</Color>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

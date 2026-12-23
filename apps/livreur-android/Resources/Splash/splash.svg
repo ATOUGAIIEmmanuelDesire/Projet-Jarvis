@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="456" height="456" viewBox="0 0 456 456" xmlns="http://www.w3.org/2000/svg">
+  <title>Ecran de demarrage JARVIS Livreur</title>
+  <circle cx="228" cy="228" r="122" fill="#15513D"/>
+  <path d="M228 112c-63 0-114 51-114 114 0 80 114 154 114 154s114-74 114-154c0-63-51-114-114-114Z" fill="#F5F2E9"/>
+  <circle cx="228" cy="222" r="39" fill="#E48635"/>
+</svg>

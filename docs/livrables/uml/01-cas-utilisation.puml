@@ -1,0 +1,156 @@
+@startuml jarvis-cas-utilisation
+left to right direction
+skinparam shadowing false
+skinparam monochrome true
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #111111
+}
+skinparam actor {
+  BackgroundColor #F6F4EC
+  BorderColor #111111
+}
+
+title Cas d'utilisation — JARVIS / CocoSAB
+
+' ================= ACTEURS =================
+' Principaux ( métier ) à gauche.
+actor "Vendeur" as vendeur
+actor "Gérant" as gerant
+actor "Administrateur" as admin
+
+' Secondaires et systèmes externes à droite.
+actor "Comptabilité" as compta
+actor "Livreur" as livreur
+actor "Client boutique\n(sans compte)" as client
+actor "WhatsApp\n(liens wa.me)" as whatsapp
+actor "Web Push / E-mail" as push
+actor "Mobile Money\n(OM / MoMo)" as momo
+
+' Empilement vertical des acteurs de chaque côté.
+vendeur -[hidden]d- gerant
+gerant -[hidden]d- admin
+compta -[hidden]d- livreur
+livreur -[hidden]d- client
+client -[hidden]d- whatsapp
+whatsapp -[hidden]d- push
+push -[hidden]d- momo
+
+' ================= SYSTÈME =================
+rectangle "JARVIS / CocoSAB" {
+
+  usecase "S'authentifier" as auth
+
+  usecase "Effectuer une vente\n(gaz et articles market)" as sales
+  usecase "Appliquer une remise\nou un code promo" as discount
+  usecase "Gérer les clients\net leur historique" as customers
+  usecase "Gérer le stock, réceptions\net inventaires" as stock
+  usecase "Gérer la caisse\n(mouvements, transferts, clôture)" as cash
+  usecase "Gérer le catalogue\n(marques, formats, articles)" as catalogue
+
+  usecase "Passer et suivre\nune commande en ligne" as online
+  usecase "Gérer les commandes\net leur affectation" as orders
+  usecase "Réaliser une tournée de livraison" as tour
+  usecase "Signaler un incident\nde livraison" as incident
+  usecase "Notifier statuts\net rapports" as notify
+
+  usecase "Consulter le pilotage\n(CoCoPilot, alertes, audit)" as pilot
+  usecase "Consulter les rapports\net statistiques" as reports
+  usecase "Exporter les rapports" as export
+
+  usecase "Définir les seuils d'alerte" as thresholds
+  usecase "Gérer les comptes, profils\net exceptions" as accounts
+  usecase "Configurer les paramètres\net tâches planifiées" as settings
+
+  ' Colonne verticale unique d'ovales (comme l'exemple).
+  auth -[hidden]d- sales
+  sales -[hidden]d- discount
+  discount -[hidden]d- customers
+  customers -[hidden]d- stock
+  stock -[hidden]d- cash
+  cash -[hidden]d- catalogue
+  catalogue -[hidden]d- online
+  online -[hidden]d- orders
+  orders -[hidden]d- tour
+  tour -[hidden]d- incident
+  incident -[hidden]d- notify
+  notify -[hidden]d- pilot
+  pilot -[hidden]d- reports
+  reports -[hidden]d- export
+  export -[hidden]d- thresholds
+  thresholds -[hidden]d- accounts
+  accounts -[hidden]d- settings
+}
+
+' ================= GÉNÉRALISATION =================
+' Héritage des droits : admin > gérant > vendeur.
+admin --|> gerant
+gerant --|> vendeur
+
+' ================= ASSOCIATIONS =================
+' Acteurs de gauche : actor -- usecase.
+vendeur -- sales
+vendeur -- customers
+vendeur -- stock
+vendeur -- cash
+vendeur -- catalogue
+vendeur -- orders
+vendeur -- tour
+vendeur -- pilot
+vendeur -- reports
+
+gerant -- thresholds
+
+admin -- accounts
+admin -- settings
+
+' Acteurs de droite : usecase -- actor (placement à droite).
+pilot -- compta
+reports -- compta
+tour -- livreur
+online -- client
+
+' Systèmes externes.
+notify -- whatsapp
+notify -- push
+cash -- momo
+
+' ================= <<include>> =================
+' Obligatoire : toute action métier requiert l'authentification.
+sales ..> auth : <<include>>
+customers ..> auth : <<include>>
+stock ..> auth : <<include>>
+cash ..> auth : <<include>>
+catalogue ..> auth : <<include>>
+orders ..> auth : <<include>>
+tour ..> auth : <<include>>
+notify ..> auth : <<include>>
+pilot ..> auth : <<include>>
+reports ..> auth : <<include>>
+thresholds ..> auth : <<include>>
+accounts ..> auth : <<include>>
+settings ..> auth : <<include>>
+
+' ================= <<extend>> =================
+' Optionnel : flèche pointillée vers le cas de base.
+discount ..> sales : <<extend>>
+incident ..> tour : <<extend>>
+export ..> reports : <<extend>>
+
+' Notifications obligatoires sur les changements d'état.
+orders ..> notify : <<include>>
+tour ..> notify : <<include>>
+export ..> notify : <<include>>
+
+note right of thresholds
+  Réservé au gérant et à
+  l'administrateur ; délégation
+  possible à un vendeur.
+end note
+
+note bottom of compta
+  Lecture seule :
+  aucune écriture métier.
+end note
+
+@enduml

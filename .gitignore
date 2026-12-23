@@ -1,0 +1,34 @@
+node_modules/
+dist/
+.turbo/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+# Jamais de données réelles dans le dépôt (public)
+*.sql
+*.dump
+*.bak
+uploads/
+backups/
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+
+# Les migrations versionnées SQL sont du code, elles se versionnent
+!packages/db/migrations/*.sql
+dist-e2e/
+dist-e2e-api/
+playwright-report-api/
+
+# .NET / MAUI build artifacts
+**/bin/
+**/obj/
+
+node_modules/
+.env
+.env.*
+!.env.example

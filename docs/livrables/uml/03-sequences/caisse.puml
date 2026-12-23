@@ -1,0 +1,31 @@
+@startuml sequence-caisse
+skinparam monochrome true
+skinparam shadowing false
+title Séquence — journal et X de caisse
+
+actor "Utilisateur caisse" as actor
+participant "PWA / Rapport" as web
+participant "API" as api
+database "PostgreSQL" as db
+
+actor -> web : choisit caisse, période\net filtres
+web -> api : GET /reports/cash-journal
+api -> db : lit entrées, sorties\ntransferts et fonds
+db --> api : écritures
+api --> web : journal + solde théorique
+web --> actor : journal filtré
+
+actor -> web : enregistre entrée,\nsortie, transfert ou retrait
+web -> api : POST /cash/...\nIdempotency-Key
+api -> db : ajoute une écriture\nappend-only + audit
+db --> api : confirmée
+api --> web : solde mis à jour
+web --> actor : écriture visible au journal
+
+actor -> web : ouvre X de caisse
+web -> api : GET /reports/x
+api -> db : calcule fond d'ouverture,\nventes, mouvements et solde
+api --> web : X par caisse
+web --> actor : affiche X de caisse
+
+@enduml

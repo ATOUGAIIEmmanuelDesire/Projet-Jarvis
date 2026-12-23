@@ -1,0 +1,23 @@
+@startuml sequence-vente
+skinparam monochrome true
+skinparam shadowing false
+title Séquence — enregistrer une vente
+
+actor "Vendeur / caissier" as actor
+participant "PWA" as web
+participant "API" as api
+database "PostgreSQL" as db
+
+actor -> web : sélectionne articles/gaz,\nclient, caisse et paiement
+web -> web : calcule remise,\nverres et totaux
+web -> api : POST /sales\nIdempotency-Key
+api -> api : vérifie rôle + permission
+
+api -> db : TRANSACTION\ncrée vente + lignes
+api -> db : met à jour stock\net consignes
+api -> db : inscrit encaissement\net écriture d'audit
+db --> api : confirmée
+api --> web : vente + reçu
+web --> actor : confirmation\net reçu partageable
+
+@enduml

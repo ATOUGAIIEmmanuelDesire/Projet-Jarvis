@@ -1,0 +1,203 @@
+@startuml jarvis-modele-donnees
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam monochrome true
+hide circle
+skinparam linetype ortho
+
+title Modèle de données simplifié — présentation
+
+package "Identité et accès" as security {
+  entity "users" as USERS {
+    * id : uuid
+    * username : text
+    * display_name : text
+    * status : enum
+    --
+    * password_hash : text
+    * mfa_enabled : bool
+  }
+
+  entity "user_roles" as USER_ROLES {
+    * user_id : uuid <<FK>>
+    * role : enum (5 profils)
+    * is_active : bool
+  }
+
+  entity "user_permissions" as USER_PERMISSIONS {
+    * user_id : uuid <<FK>>
+    * permission : enum
+    * granted_by : uuid <<FK>>
+  }
+
+  entity "sessions" as SESSIONS {
+    * id : uuid
+    * user_id : uuid <<FK>>
+    * expires_at : timestamp
+  }
+}
+
+package "Référentiels" as refs {
+  entity "customers" as CUSTOMERS {
+    * id : uuid
+    * name : text <<unique>>
+    * location : text
+    * phone : text
+  }
+
+  entity "brands" as BRANDS {
+    * id : uuid
+    * name : text
+    * color : text
+  }
+
+  entity "formats" as FORMATS {
+    * id : uuid
+    * brand_id : uuid <<FK>>
+    * size : decimal
+    * price : money
+    * low_threshold : int
+  }
+
+  entity "articles" as ARTICLES {
+    * id : uuid
+    * name : text
+    * price : money
+    * stock : int
+    * low_threshold : int
+  }
+}
+
+package "Ventes et livraisons" as commercial {
+  entity "sales" as SALES {
+    * id : uuid
+    * sale_number : text
+    * customer_id : uuid <<FK>>
+    * register_id : uuid <<FK>>
+    * seller_id : uuid <<FK>>
+    * payment_method : enum
+    * total : money
+    * activity_at : timestamp
+  }
+
+  entity "sale_lines" as SALE_LINES {
+    * id : uuid
+    * sale_id : uuid <<FK>>
+    * product_ref : uuid
+    * product_kind : gaz ou article
+    * quantity : int
+    * unit_price : money
+    * line_total : money
+  }
+
+  entity "orders" as ORDERS {
+    * id : uuid
+    * order_number : text
+    * customer_id : uuid <<FK>>
+    * driver_id : uuid <<FK>>
+    * status : enum
+    * departure_at : timestamp
+    * delivered_at : timestamp
+  }
+
+  entity "order_lines" as ORDER_LINES {
+    * id : uuid
+    * order_id : uuid <<FK>>
+    * product_ref : uuid
+    * product_kind : gaz ou article
+    * quantity : int
+    * amount : money
+  }
+}
+
+package "Approvisionnement et stock" as stock {
+  entity "suppliers" as SUPPLIERS {
+    * id : uuid
+    * name : text
+    * phone : text
+  }
+
+  entity "receptions" as RECEPTIONS {
+    * id : uuid
+    * supplier_id : uuid <<FK>>
+    * register_id : uuid <<FK>>
+    * created_by : uuid <<FK>>
+    * total_cost : money
+    * received_at : timestamp
+  }
+
+  entity "reception_lines" as RECEPTION_LINES {
+    * id : uuid
+    * reception_id : uuid <<FK>>
+    * product_ref : uuid
+    * quantity : int
+    * unit_cost : money
+    * total_cost : money
+  }
+
+  entity "stock_moves" as STOCK_MOVES {
+    * id : uuid
+    * product_ref : uuid
+    * movement_type : enum
+    * quantity : int
+    * source_type : vente, réception ou inventaire
+    * source_id : uuid
+  }
+}
+
+package "Caisse et audit" as finance {
+  entity "cash_registers" as REGISTERS {
+    * id : uuid
+    * name : text
+    * opening_float : money
+    * is_active : bool
+  }
+
+  entity "cash_entries" as CASH_ENTRIES {
+    * id : uuid
+    * register_id : uuid <<FK>>
+    * entry_type : enum
+    * direction : entrée ou sortie
+    * amount : money
+    * activity_at : timestamp
+    * reversal_of : uuid
+  }
+
+  entity "audit_log" as AUDIT {
+    * id : bigint
+    * actor_id : uuid <<FK>>
+    * action : text
+    * entity_type : text
+    * entity_id : text
+    * created_at : timestamp
+  }
+}
+
+USERS ||--o{ USER_ROLES : "roles"
+USERS ||--o{ USER_PERMISSIONS : "exceptions"
+USERS ||--o{ SESSIONS : "sessions"
+USERS ||--o{ AUDIT : "trace"
+
+BRANDS ||--o{ FORMATS : "formats"
+CUSTOMERS ||--o{ SALES : "achats"
+CUSTOMERS ||--o{ ORDERS : "commandes"
+USERS ||--o{ SALES : "vend"
+USERS ||--o{ ORDERS : "livre"
+REGISTERS ||--o{ SALES : "encaisse"
+SALES ||--o{ SALE_LINES : "lignes"
+ORDERS ||--o{ ORDER_LINES : "affectées"
+
+SUPPLIERS ||--o{ RECEPTIONS : "fournit"
+REGISTERS ||--o{ RECEPTIONS : "règle"
+USERS ||--o{ RECEPTIONS : "enregistre"
+RECEPTIONS ||--o{ RECEPTION_LINES : "détail"
+RECEPTION_LINES ||--o{ STOCK_MOVES : "entre en stock"
+SALE_LINES ||--o{ STOCK_MOVES : "sort du stock"
+ORDER_LINES ||--o{ STOCK_MOVES : "livraison"
+
+REGISTERS ||--o{ CASH_ENTRIES : "mouvements"
+USERS ||--o{ CASH_ENTRIES : "opère"
+CASH_ENTRIES ||--o{ CASH_ENTRIES : "annule / reverse"
+
+@enduml

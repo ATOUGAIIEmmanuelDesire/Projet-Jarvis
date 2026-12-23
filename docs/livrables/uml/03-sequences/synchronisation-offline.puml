@@ -1,0 +1,34 @@
+@startuml sequence-sync-offline
+skinparam monochrome true
+skinparam shadowing false
+title Séquence — synchronisation hors ligne
+
+participant "PWA" as web
+participant "IndexedDB / outbox" as outbox
+participant "API" as api
+database "PostgreSQL" as db
+
+web -> outbox : met en file\ncréations ou modifications
+outbox -> outbox : conserve Idempotency-Key\net ordre d'envoi
+
+web -> web : connexion retrouvée
+loop pour chaque opération
+  web -> api : POST /sync/replay
+  api -> api : vérifie session,\npermission et schéma
+  api -> db : recherche la clé d'idempotence
+  alt opération déjà reçue
+    db --> api : résultat existant
+  else nouvelle opération
+    api -> db : TRANSACTION\napplique données + audit
+    db --> api : résultat + version
+  end
+  api --> web : statut de l'opération
+  web -> outbox : retire l'opération\nou conserve l'erreur
+end
+
+web -> api : GET listes à jour
+api --> web : données serveur
+web -> outbox : remplace le cache\net réconcilie l'affichage
+web --> web : interface synchronisée
+
+@enduml

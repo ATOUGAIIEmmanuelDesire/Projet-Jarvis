@@ -1,0 +1,36 @@
+@startuml sequence-livraison-android
+skinparam monochrome true
+skinparam shadowing false
+title Séquence — tournée livreur Android
+
+actor "Livreur" as driver
+participant "Application Android" as app
+participant "API" as api
+database "PostgreSQL" as db
+
+driver -> app : ID livreur + mot de passe
+app -> app : découvre l'API\nautomatiquement
+app -> api : POST /auth/login
+api -> db : vérifie compte,\nsession et rôle livreur
+db --> api : session valide
+api --> app : token + profil
+app -> app : stocke le token\nSecureStorage
+
+app -> api : GET livraisons assignées
+api -> db : lit commandes + lignes
+db --> api : tournée
+api --> app : liste des arrêts
+app --> driver : affiche les livraisons
+
+driver -> app : marque le départ
+app -> api : POST departure
+api -> db : horodate + audit
+
+driver -> app : saisit paiement,\nverres retournés, code
+app -> api : POST delivery
+api -> db : TRANSACTION\nstatut + paiement + retours
+db --> api : livraison confirmée
+api --> app : mise à jour
+app --> driver : arrêt terminé
+
+@enduml

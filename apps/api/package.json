@@ -1,0 +1,38 @@
+{
+  "name": "@jarvis/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "worker": "tsx watch src/worker.ts",
+    "initialiser": "tsx src/initialiser.ts",
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "test:coverage": "vitest run --coverage",
+    "test:integration": "vitest run --config vitest.integration.config.ts --passWithNoTests"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.0",
+    "@jarvis/db": "workspace:*",
+    "@jarvis/shared": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.6.0",
+    "nodemailer": "^10.6.1",
+    "web-push": "3.6.7",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.0",
+    "@types/node": "^22.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.11.0",
+    "@types/web-push": "3.6.4",
+    "@vitest/coverage-v8": "^4.1.0",
+    "pg": "^8.13.0",
+    "tsup": "^8.3.0",
+    "tsx": "^4.19.0",
+    "vitest": "^4.1.0"
+  }
+}

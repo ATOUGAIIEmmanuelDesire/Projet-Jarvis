@@ -1,0 +1,58 @@
+/* Jetons de design extraits de la maquette (Identité, Bureau-Vente). */
+:root {
+  --noir: #111111;
+  --jaune: #ffc20e;
+  --or-clair: #fff1a8;
+  --braise: #f07f00;
+  --creme: #f6f4ec;
+  --blanc: #ffffff;
+  --ligne: #e3e0d5;
+  --ligne-champ: #8a8778; /* 3:1 sur blanc et sur crème */
+  --texte: #111111;
+  --texte-2: #3a3a36;
+  --texte-doux: #5f5e57;
+  --nav-texte: #e7e4d8;
+  --segment-fond: #ece9dc;
+  --puce-fond: #edebe1;
+  --tableau-entete: #faf9f3;
+
+  --alerte-fond: #fff1bf;
+  --alerte-texte: #7a5800;
+  --ok-fond: #ddf3e6;
+  --ok-texte: #17703f;
+  --info-fond: #e1ecf9;
+  --info-texte: #1d4e89;
+  --attention-fond: #ffe9d2;
+  --attention-texte: #9a4a00;
+  --danger-fond: #fbe0de;
+  --danger-texte: #a8201a;
+  --en-ligne: #4ade80;
+
+  --police: "Inter Variable", system-ui, sans-serif;
+  --police-titre: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+
+  --rayon-s: 8px;
+  --rayon-m: 12px;
+  --rayon-l: 18px;
+  --rayon-pastille: 999px;
+  --cible-min: 44px;
+  --hauteur-champ: 48px;
+  --hauteur-bouton: 48px;
+  --espace-1: 4px;
+  --espace-2: 8px;
+  --espace-3: 12px;
+  --espace-4: 16px;
+  --espace-5: 24px;
+
+  /* Téléphone d'abord : jamais de texte sous 14px. */
+  --taille-texte: 16px;
+  --taille-meta: 14px;
+  --ombre-flottante: 0 16px 36px rgb(17 17 17 / 12%);
+  --ombre-carte: 0 8px 24px rgb(17 17 17 / 6%);
+}
+@media (min-width: 900px) {
+  :root {
+    --taille-texte: 14px;
+    --taille-meta: 12px;
+  }
+}

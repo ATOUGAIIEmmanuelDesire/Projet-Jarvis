@@ -1,0 +1,23 @@
+@startuml sequence-reception
+skinparam monochrome true
+skinparam shadowing false
+title Séquence — réception fournisseur
+
+actor "Utilisateur stock" as actor
+participant "PWA" as web
+participant "API" as api
+database "PostgreSQL" as db
+
+actor -> web : saisit fournisseur,\nlignes, coûts et caisse
+web -> web : calcule total par article\net total général
+web --> actor : affiche les totaux avant validation
+actor -> web : confirme la réception
+web -> api : POST /stock/receptions\nIdempotency-Key
+api -> db : TRANSACTION\nréception + lignes
+api -> db : augmente le stock
+api -> db : inscrit la sortie\nde caisse correspondante
+db --> api : confirmée
+api --> web : réception créée
+web --> actor : récapitulatif enregistré
+
+@enduml

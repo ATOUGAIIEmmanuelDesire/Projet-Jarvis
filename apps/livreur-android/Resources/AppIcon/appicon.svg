@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="456" height="456" viewBox="0 0 456 456" xmlns="http://www.w3.org/2000/svg">
+  <title>Icone JARVIS Livreur</title>
+  <rect width="456" height="456" rx="96" fill="#15513D"/>
+  <path d="M228 70c-75 0-136 61-136 136 0 96 136 184 136 184s136-88 136-184c0-75-61-136-136-136Z" fill="#F5F2E9"/>
+  <circle cx="228" cy="206" r="48" fill="#E48635"/>
+  <path d="M228 253v74" stroke="#15513D" stroke-linecap="round" stroke-width="18"/>
+</svg>
